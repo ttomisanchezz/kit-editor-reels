@@ -1,0 +1,8 @@
+{
+  "_nota": "Estimados en US$ para el tope, medidos en diciembre de 2026. Los precios cambian: si un pedido sale distinto, el script avisa y el valor nuevo va en config/precios.json, que pisa a este.",
+  "imagen": 0.02,
+  "clip_por_segundo": 0.0168,
+  "hablar_por_segundo": 0.0336,
+  "veo_por_clip": 0.64,
+  "elevenlabs_por_1000_caracteres": 0.10
+}

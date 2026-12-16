@@ -1,0 +1,31 @@
+# Lo tuyo no va a git: así «git pull» nunca pisa tu trabajo ni sube tus claves.
+.env
+config/ebook.json
+config/precios.json
+gastos.jsonl*
+/reels/*
+!/reels/LEEME.txt
+/paginas/
+/ia/medios/
+*.pdf
+!/ejemplo/libro.pdf
+/musica/*
+!/musica/LEEME.txt
+
+# Lo que se genera solo
+node_modules/
+.venv/
+__pycache__/
+salida/
+salida-prueba/
+trabajo/
+trabajo-prueba/
+voz-prueba/
+/ejemplo/paginas/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+.DS_Store
+.claude/settings.local.json

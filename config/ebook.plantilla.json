@@ -1,0 +1,26 @@
+{
+  "nombre": "Nombre del libro",
+  "bajada": "Una línea que diga qué es y para quién",
+  "boton": "Descargalo hoy",
+  "leyenda": "",
+  "pdf": "mi-libro.pdf",
+  "carpeta_paginas": "paginas",
+  "tapa": 1,
+  "idioma": "es",
+  "trato": "vos",
+  "palabras_prohibidas": ["garantizado", "garantizada", "milagroso", "cura", "sin esfuerzo"],
+  "voz": {
+    "id": "",
+    "nombre": "",
+    "modelo": "eleven_multilingual_v2",
+    "ajustes": { "stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": true, "speed": 1.1 }
+  },
+  "color": "#F2C230",
+  "color_fondo": "#20262D",
+  "color_boton": "#B23A3A",
+  "etiqueta_ia": "Imagen creada con IA",
+  "musica": null,
+  "musica_lufs": -31,
+  "whisper": "small",
+  "tope_usd": 5
+}

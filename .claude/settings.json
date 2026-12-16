@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Edit(./.env)", "Bash(cat .env*)"],
+    "ask": ["Bash(./kit * --confirmo *)"],
+    "allow": ["Bash(./kit ayuda)", "Bash(./kit paginas*)", "Bash(./kit buscar *)", "Bash(./kit nuevo *)", "Bash(./kit plan *)", "Bash(./kit cuadros *)", "Bash(./kit probar *)", "Bash(./kit hacer *)", "Bash(./kit revisar *)", "Bash(./kit gastos)"]
+  }
+}

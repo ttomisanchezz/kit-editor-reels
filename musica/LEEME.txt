@@ -1,0 +1,13 @@
+EL KIT VIENE SIN MÚSICA A PROPÓSITO: las licencias de casi todas las pistas «gratis» te dejan usarlas en tu video, pero no repartir el archivo suelto.
+
+Los reels andan igual con voz sola. Si querés música:
+  1. Bajá una pista de un lugar que permita uso comercial. Por ejemplo:
+       https://pixabay.com/music            se puede usar en anuncios sin nombrar al autor
+       https://incompetech.com/music        Kevin MacLeod, CC BY: hay que nombrarlo en la descripción del video
+       https://freemusicarchive.org         mirá la licencia de cada pista: sirven CC0 y CC BY; NO sirven las que dicen NC (no comercial) ni ND (sin derivados)
+  2. Guardala en esta carpeta, por ejemplo  musica/pista.mp3
+  3. Poné en config/ebook.json:   "musica": "musica/pista.mp3"
+  4. Anotá acá de dónde salió y qué licencia tiene (guardá también el link).
+
+Elegí una pista sin letra. El kit la baja sola cuando se habla y la deja muy por debajo de la voz ("musica_lufs": -31; más cerca de 0 = más fuerte).
+Aunque la licencia lo permita, alguna plataforma puede marcar una pista por error: por eso conviene guardar el link.

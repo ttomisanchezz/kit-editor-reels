@@ -1,0 +1,40 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "El problema que ya tiene: riega seguido y la planta igual se cae. La salida es una prueba de diez segundos que está en la página 2.",
+  "duracion": [15, 30],
+  "voz": [
+    "¿Regás todos los días y la planta igual se cae?",
+    "Capaz que le *sobra* agua.",
+    "Antes de regar, hacé la *prueba* del dedo.",
+    "Metelo dos centímetros en la tierra.",
+    "Si sale *seco*, regá. Si sale *húmedo*, esperá.",
+    "Está en Macetas felices, con una planilla para anotar cada riego.",
+    "Descargalo y empezá con una sola maceta."
+  ],
+  "escenas": [
+    {
+      "fondo": { "k": "marca" },
+      "capas": [
+        { "k": "pagina", "img": 1, "y": 900, "ancho": 470, "rot": -4 },
+        { "k": "golpe", "texto": "¿REGÁS *TODOS*\nLOS DÍAS?", "y": 440 },
+        { "k": "icono", "nombre": "gota", "m": "@planta", "x": 190, "y": 900, "tam": 210, "rot": -10 },
+        { "k": "icono", "nombre": "gota", "m": "@cae", "x": 890, "y": 1000, "tam": 250, "rot": 10 }
+      ]
+    },
+    { "desde": "@Capaz", "fondo": { "k": "color" }, "capas": [{ "k": "golpe", "texto": "LE *SOBRA*\nAGUA", "estilo": "lleno", "y": 760, "alto": 520, "tam": 190 }] },
+    {
+      "desde": "@Antes",
+      "fondo": { "k": "pagina", "img": 2, "camara": [{ "y": 0.3, "z": 1 }, { "m": "@prueba", "texto": "La prueba del dedo", "z": 1.35, "yFoco": 620 }], "resalta": [{ "texto": "La prueba del dedo", "m": "@prueba" }] }
+    },
+    {
+      "desde": "@Metelo",
+      "fondo": { "k": "pagina", "img": 2, "camara": [{ "texto": "Meté el dedo dos centímetros", "z": 1.35, "yFoco": 700 }, { "m": "@seco", "texto": "Si sale seco, regá", "z": 1.45, "yFoco": 700 }, { "m": "@húmedo", "texto": "Si sale húmedo, esperá", "z": 1.45, "yFoco": 700 }], "resalta": [{ "texto": "Meté el dedo dos centímetros", "m": "@dos" }, { "texto": "Si sale seco, regá", "m": "@seco" }, { "texto": "Si sale húmedo, esperá", "m": "@húmedo" }] }
+    },
+    {
+      "desde": "@Está",
+      "fondo": { "k": "marca" },
+      "capas": [{ "k": "celular", "paginas": [1, 2, 6], "tiempos": [0, "@felices", "@planilla"], "y": 780, "alto": 1000 }]
+    }
+  ],
+  "fx": [{ "tipo": "sacudida", "en": "@sobra" }, { "tipo": "zoom", "en": "@seco" }, { "tipo": "zoom", "en": "@húmedo" }]
+}

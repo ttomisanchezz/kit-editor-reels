@@ -1,0 +1,16 @@
+{
+  "nombre": "Macetas felices",
+  "bajada": "Guía corta para regar bien",
+  "boton": "Descargalo hoy",
+  "leyenda": "",
+  "pdf": "ejemplo/libro.pdf",
+  "carpeta_paginas": "ejemplo/paginas",
+  "tapa": 1,
+  "idioma": "es",
+  "trato": "vos",
+  "palabras_prohibidas": ["garantizado", "milagroso"],
+  "color": "#F2C230",
+  "color_fondo": "#1C3B2B",
+  "color_boton": "#B23A3A",
+  "musica": null
+}

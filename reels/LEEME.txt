@@ -1,0 +1,2 @@
+Acá van tus reels, uno por carpeta: reels/<nombre>/reel.json. Se crean con  ./kit nuevo <nombre> <formato>
+Esta carpeta no va a git: hacele una copia de seguridad de vez en cuando (también a ia/medios, gastos.jsonl y config/ebook.json).

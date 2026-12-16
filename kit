@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# La puerta de entrada del kit.  ./kit ayuda
+cd "$(dirname "$0")" || exit 1
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+for b in /opt/homebrew/bin /usr/local/bin; do case ":$PATH:" in *":$b:"*) ;; *) [ -d "$b" ] && PATH="$PATH:$b" ;; esac; done   # Homebrew, aunque la Terminal no lo tenga cargado
+for p in .venv/bin/python3 .venv/Scripts/python.exe; do [ -x "$p" ] && PY="$p" && break; done
+[ -n "$PY" ] || { echo "Falta instalar: corré  bash instalar.sh"; exit 1; }
+[ -d node_modules/remotion ] || { echo "Falta instalar: corré  bash instalar.sh"; exit 1; }
+orden=${1:-ayuda}; shift 2>/dev/null
+case "$orden" in
+  # ── gratis ──
+  paginas)  "$PY" motor/paginas.py "$@" ;;
+  buscar)   "$PY" motor/paginas.py --buscar "$@" ;;
+  nuevo)
+    [ $# -eq 2 ] || { echo "Uso: ./kit nuevo <nombre> <formato>   (formatos: base $(ls formatos | grep -v '\.md$' | tr '\n' ' '))"; exit 1; }
+    [ -e "reels/$1" ] && { echo "Ya existe reels/$1"; exit 1; }
+    if [ "$2" = base ]; then de=ejemplo/reel/reel.json; else de="formatos/$2/reel.json"; fi
+    [ -f "$de" ] || { echo "No existe el formato «$2»"; exit 1; }
+    mkdir -p "reels/$1" && grep -v '^  "ebook":' "$de" > "reels/$1/reel.json" && echo "Creado reels/$1/reel.json (copia del formato $2: hay que cambiarle el guion, las páginas y los textos)" ;;
+  plan)     node motor/hacer.mjs "$@" --prueba --plan ;;
+  probar)   node motor/hacer.mjs "$@" --prueba ;;
+  cuadros)  r=$1; s=$2; shift 2; node motor/hacer.mjs "$r" --cuadros "$s" "${@:---prueba}" ;;
+  hacer)    node motor/hacer.mjs "$@" ;;
+  revisar)  "$PY" controles/revisar.py "$@" ;;
+  voces)    "$PY" voz/voz.py voces "$@" ;;
+  gastos)   "$PY" ia/gasto.py ;;
+  saldo)    "$PY" ia/apimart.py saldo ;;
+  retomar)  "$PY" ia/apimart.py retomar "$@" ;;
+  # ── cuestan: sin --confirmo solo muestran el precio ──
+  voz)      "$PY" voz/voz.py "$@" ;;
+  imagen|clip|veo) "$PY" ia/apimart.py "$orden" "$@" ;;
+  hablar)   "$PY" ia/hablar.py "$@" ;;
+  *) cat <<'FIN'
+GRATIS
+  ./kit paginas                          pasa tu PDF a imágenes y texto (carpeta paginas/)
+  ./kit buscar "una frase"               en qué página del libro está
+  ./kit nuevo <nombre> <formato>         crea reels/<nombre> desde un molde (base, titular, lista-de-3, antes-y-despues, animacion-2d, quiz)
+  ./kit plan <reel>                      tiempos y avisos, en segundos
+  ./kit cuadros <reel> 0,1.5,3           esos segundos como imágenes (con voz simulada; con la real: agregá --real)
+  ./kit probar <reel>                    video completo con voz simulada + controles
+  ./kit hacer <reel>                     video final con la voz real + controles
+  ./kit revisar <reel>                   repite los controles
+  ./kit voces --biblioteca               voces de ElevenLabs para elegir
+  ./kit gastos  ·  ./kit saldo           lo gastado con el kit · lo que queda en ApiMart
+  ./kit retomar <id>                     baja algo que ya se pagó y no se llegó a bajar
+CUESTAN (sin --confirmo solo muestran el precio)
+  ./kit voz <reel>                       la voz con ElevenLabs
+  ./kit imagen <id> --prompt "…"         una foto
+  ./kit clip <id> --desde-imagen <id> --prompt "…"     la foto se mueve 5 o 10 segundos
+  ./kit hablar <id> --reel <reel> --cara <id> --desde 0 --dur 5     la persona de la foto dice la voz del reel
+  ./kit veo <id> --prompt "…"            video de 8 s desde cero (mucho más caro)
+FIN
+  ;;
+esac

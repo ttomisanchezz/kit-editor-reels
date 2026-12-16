@@ -1,0 +1,43 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "Tres cosas para revisar ahora mismo en la planta que tiene al lado.",
+  "duracion": [18, 34],
+  "voz": [
+    "Tres señales de que tu planta tiene agua de más.",
+    "Una: hojas *amarillas* y blandas.",
+    "Dos: tierra *mojada* que no se seca.",
+    "Tres: olor a *humedad* en la maceta.",
+    "¿Tiene dos de las tres? Dejá de regar y mirá la página cuatro.",
+    "Está en Macetas felices.",
+    "Descargalo y revisá tus plantas hoy."
+  ],
+  "escenas": [
+    { "fondo": { "k": "marca" }, "capas": [{ "k": "portada", "texto": "3", "y": 290, "ancho": 430 }, { "k": "golpe", "texto": "SEÑALES DE\n*AGUA DE MÁS*", "y": 1000, "alto": 330 }] },
+    {
+      "desde": "@Una",
+      "fondo": { "k": "ventana", "img": 3, "entra": "@hojas", "camara": [{ "y": 0.36, "z": 1 }, { "m": "@amarillas", "texto": "Hojas amarillas y blandas", "z": 1.3 }], "resalta": [{ "texto": "Hojas amarillas y blandas", "m": "@amarillas" }] },
+      "capas": [{ "k": "numero", "etiqueta": "1", "texto": "HOJAS\n*AMARILLAS*", "entra": "@hojas", "pinta": "@amarillas" }]
+    },
+    {
+      "desde": "@Dos",
+      "fondo": { "k": "ventana", "img": 3, "entra": "@tierra", "camara": [{ "y": 0.5, "z": 1 }, { "m": "@mojada", "texto": "Tierra mojada hace días", "z": 1.3 }], "resalta": [{ "texto": "Tierra mojada hace días", "m": "@mojada" }] },
+      "capas": [{ "k": "numero", "etiqueta": "2", "texto": "TIERRA\n*MOJADA*", "entra": "@tierra", "pinta": "@mojada" }]
+    },
+    {
+      "desde": "@Tres",
+      "fondo": { "k": "ventana", "img": 3, "entra": "@olor", "camara": [{ "y": 0.62, "z": 1 }, { "m": "@humedad", "texto": "Olor a humedad en la maceta", "z": 1.3 }], "resalta": [{ "texto": "Olor a humedad en la maceta", "m": "@humedad" }] },
+      "capas": [{ "k": "numero", "etiqueta": "3", "texto": "OLOR A\n*HUMEDAD*", "entra": "@olor", "pinta": "@humedad" }]
+    },
+    {
+      "desde": "@Tiene",
+      "fondo": { "k": "marca" },
+      "capas": [
+        { "k": "golpe", "texto": "¿*DOS* DE TRES?", "y": 340, "alto": 160, "tam": 110, "estilo": "sobre" },
+        { "k": "resumen", "y": 480, "items": [{ "etiqueta": "1", "texto": "HOJAS *AMARILLAS*", "m": 0.05 }, { "etiqueta": "2", "texto": "TIERRA *MOJADA*", "m": "@dos" }, { "etiqueta": "3", "texto": "OLOR A *HUMEDAD*", "m": "@tres" }] }
+      ]
+    },
+    { "desde": "@Dejá", "fondo": { "k": "pagina", "img": 4, "camara": [{ "y": 0.3, "z": 1 }, { "m": "@página", "texto": "La maceta necesita un agujero abajo.", "z": 1.35, "yFoco": 640 }], "resalta": [{ "texto": "La maceta necesita un agujero abajo.", "m": "@cuatro" }] } },
+    { "desde": "@Está", "fondo": { "k": "marca" }, "capas": [{ "k": "celular", "paginas": [1, 3], "tiempos": [0, "@felices"], "y": 780, "alto": 1000 }] }
+  ],
+  "fx": [{ "tipo": "zoom", "en": "@agua" }, { "tipo": "zoom", "en": "@amarillas" }, { "tipo": "zoom", "en": "@mojada" }, { "tipo": "zoom", "en": "@humedad" }]
+}

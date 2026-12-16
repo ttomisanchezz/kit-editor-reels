@@ -1,0 +1,58 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "Explicar con un dibujo lo que pasa adentro de la maceta y no se ve.",
+  "duracion": [16, 34],
+  "voz": [
+    "Esto pasa adentro de tu maceta cuando regás de más.",
+    "El agua baja y, si no hay agujero, se queda en el fondo.",
+    "Las raíces quedan *ahogadas* y se pudren.",
+    "Con un *agujero*, el agua de sobra se va al plato.",
+    "Y el plato se vacía: quince minutos y listo.",
+    "Está dibujado en Macetas felices.",
+    "Descargalo y mirá las tuyas."
+  ],
+  "escenas": [
+    {
+      "fondo": { "k": "dibujo", "elementos": [
+        { "tipo": "linea", "pts": [[250, 190], [300, 590], [640, 590], [690, 190]], "m": -0.5, "dura": 0.8, "ancho": 10 }, { "tipo": "linea", "pts": [[262, 280], [678, 280]], "color": "tenue", "m": -0.3 },
+        { "tipo": "linea", "curva": [[470, 280], [440, 150], [350, 90]], "color": "verde", "ancho": 14, "m": -0.4 }, { "tipo": "linea", "curva": [[470, 280], [500, 150], [590, 90]], "color": "verde", "ancho": 14, "m": -0.3 },
+        { "tipo": "linea", "curva": [[470, 280], [440, 380], [390, 450]], "m": "@adentro", "dura": 0.5 }, { "tipo": "linea", "curva": [[470, 280], [480, 400], [470, 480]], "m": "@adentro", "dura": 0.5 }, { "tipo": "linea", "curva": [[470, 280], [510, 380], [550, 450]], "m": "@adentro", "dura": 0.5 },
+        { "tipo": "gota", "x": 470, "y": 40, "hasta": 270, "color": "celeste", "m": "@cuando" }
+      ], "camara": [{ "m": "@adentro", "x": 470, "y": 345, "z": 1.12 }] },
+      "capas": [{ "k": "karaoke" }], "subtitulos": false
+    },
+    {
+      "desde": "@El",
+      "fondo": { "k": "dibujo", "elementos": [
+        { "tipo": "nivel", "x": 290, "y": 380, "w": 360, "h": 204, "de": 0.05, "a": 1, "color": "azul", "m": "@baja", "dura": 2.4 },
+        { "tipo": "linea", "pts": [[250, 190], [300, 590], [640, 590], [690, 190]], "dura": 0.01, "ancho": 10 }, { "tipo": "linea", "pts": [[262, 280], [678, 280]], "color": "tenue", "dura": 0.01 },
+        { "tipo": "linea", "curva": [[470, 280], [440, 150], [350, 90]], "color": "verde", "ancho": 14, "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 280], [500, 150], [590, 90]], "color": "verde", "ancho": 14, "dura": 0.01 },
+        { "tipo": "linea", "curva": [[470, 280], [440, 380], [390, 450]], "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 280], [480, 400], [470, 480]], "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 280], [510, 380], [550, 450]], "dura": 0.01 },
+        { "tipo": "flecha", "pts": [[170, 300], [170, 560]], "color": "celeste", "m": "@baja", "fin": "@ahogadas" },
+        { "tipo": "signo", "x": 790, "y": 560, "e": 0.9, "color": "acento", "m": "@agujero", "fin": "@ahogadas" }, { "tipo": "flecha", "pts": [[750, 590], [655, 590]], "color": "acento", "m": "@agujero", "fin": "@ahogadas" },
+        { "tipo": "tachado", "x": 470, "y": 440, "s": 110, "m": "@ahogadas" }
+      ], "camara": [{ "m": "@fondo", "x": 485, "y": 400, "z": 1.18 }, { "m": "@ahogadas", "x": 470, "y": 420, "z": 1.45 }] },
+      "capas": [{ "k": "karaoke" }], "subtitulos": false
+    },
+    {
+      "desde": "@Con",
+      "fondo": { "k": "dibujo", "elementos": [
+        { "tipo": "nivel", "x": 290, "y": 330, "w": 360, "h": 204, "de": 1, "a": 0, "color": "azul", "m": "@agujero", "dura": 1.6 },
+        { "tipo": "linea", "pts": [[250, 140], [300, 540], [430, 540]], "dura": 0.01, "ancho": 10 }, { "tipo": "linea", "pts": [[510, 540], [640, 540], [690, 140]], "dura": 0.01, "ancho": 10 }, { "tipo": "linea", "pts": [[262, 230], [678, 230]], "color": "tenue", "dura": 0.01 },
+        { "tipo": "linea", "curva": [[470, 230], [440, 110], [350, 50]], "color": "verde", "ancho": 14, "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 230], [500, 110], [590, 50]], "color": "verde", "ancho": 14, "dura": 0.01 },
+        { "tipo": "linea", "curva": [[470, 230], [440, 330], [390, 400]], "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 230], [480, 350], [470, 430]], "dura": 0.01 }, { "tipo": "linea", "curva": [[470, 230], [510, 330], [550, 400]], "dura": 0.01 },
+        { "tipo": "pulso", "x": 470, "y": 540, "r": 110, "color": "acento", "m": "@agujero" },
+        { "tipo": "gota", "x": 470, "y": 550, "hasta": 625, "color": "celeste", "m": "@agujero+0.2", "fin": "@vacía" },
+        { "tipo": "linea", "pts": [[220, 610], [250, 660], [690, 660], [720, 610]], "color": "acento", "ancho": 9, "m": "@plato-0.4" },
+        { "tipo": "tilde", "x": 820, "y": 400, "s": 62, "m": "@listo" }, { "tipo": "texto", "x": 815, "y": 560, "texto": "15 min", "tam": 72, "color": "acento", "m": "@quince" }
+      ], "camara": [{ "m": "@agujero", "x": 470, "y": 480, "z": 1.35 }, { "m": "@vacía", "x": 470, "y": 345, "z": 1 }] },
+      "capas": [{ "k": "karaoke" }], "subtitulos": false
+    },
+    {
+      "desde": "@Está",
+      "fondo": { "k": "marca" },
+      "capas": [{ "k": "recorte", "img": 4, "recorte": [0.04, 0.12, 0.96, 0.62], "y": 800, "ancho": 940, "resalta": [{ "texto": "La maceta necesita un agujero abajo.", "m": "@felices" }] }]
+    }
+  ],
+  "fx": [{ "tipo": "sacudida", "en": "@ahogadas" }, { "tipo": "zoom", "en": "@agujero#2" }]
+}

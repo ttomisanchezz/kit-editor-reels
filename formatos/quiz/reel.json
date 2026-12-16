@@ -1,0 +1,26 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "Una pregunta que parece fácil y que casi nadie responde con la tierra en la mano.",
+  "duracion": [16, 34],
+  "voz": [
+    "Tocás la tierra y sale húmeda. ¿Qué hacés?",
+    "Pensalo.",
+    "*Esperar*. Dos días, y volvés a probar.",
+    "Está en la página dos: la *prueba* del dedo.",
+    "Macetas felices tiene seis páginas y una planilla.",
+    "Descargalo y probalo con la tuya."
+  ],
+  "huecos": [{ "nombre": "cuenta", "despues": "Pensalo", "dura": 3 }],
+  "escenas": [
+    {
+      "fondo": { "k": "pagina", "img": 1, "ancho": 1080, "camara": [{ "y": 0.62, "z": 1.35, "yFoco": 620 }], "desvanece": [900, 1200] },
+      "capas": [{ "k": "golpe", "texto": "¿QUÉ *HACÉS*?", "y": 400, "alto": 200, "tam": 130 }, { "k": "quiz", "rotulo": "PREGUNTA RÁPIDA", "pregunta": "Tocás la tierra y sale húmeda.", "opciones": ["Regar un poquito igual", "Esperar y volver a probar", "Cambiarla de maceta"], "correcta": 1, "cuenta": "@hueco.cuenta", "revela": "@Esperar", "fuente": "Página 2" }]
+    },
+    {
+      "desde": "@Está",
+      "fondo": { "k": "pagina", "img": 2, "camara": [{ "y": 0.35, "z": 1 }, { "m": "@prueba", "texto": "Si sale húmedo, esperá", "z": 1.4, "yFoco": 720 }], "resalta": [{ "texto": "La prueba del dedo", "m": "@dos" }, { "texto": "Si sale húmedo, esperá", "m": "@prueba" }] }
+    },
+    { "desde": "@Macetas", "fondo": { "k": "marca" }, "capas": [{ "k": "celular", "paginas": [1, 4, 6], "tiempos": [0, "@tiene", "@planilla"], "y": 780, "alto": 1000 }] }
+  ],
+  "fx": [{ "tipo": "zoom", "en": "@Qué" }, { "tipo": "destello", "en": "@Esperar" }, { "tipo": "zoom", "en": "@prueba" }]
+}

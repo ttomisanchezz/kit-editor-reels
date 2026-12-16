@@ -1,0 +1,34 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "La idea que da vuelta lo que cree: no le falta agua, le sobra.",
+  "duracion": [15, 30],
+  "titular": { "texto": "TU PLANTA NO\nTIENE SED:\nLE *SOBRA AGUA*", "hasta": "@Mirala" },
+  "voz": [
+    "Tu planta no tiene sed. Le sobra agua.",
+    "Mirala bien.",
+    "¿Las hojas están *amarillas* y blandas?",
+    "¿La tierra sigue *mojada* desde hace días?",
+    "Entonces no la riegues: fijate por dónde sale el agua.",
+    "La maceta necesita un *agujero* abajo, y el plato va vacío.",
+    "Todo esto está en Macetas felices.",
+    "Descargalo antes de volver a regar."
+  ],
+  "escenas": [
+    { "fondo": { "k": "pagina", "img": 1, "ancho": 1080, "camara": [{ "y": 0.56, "z": 1.45, "yFoco": 960 }], "desvanece": [1900, 1920] } },
+    {
+      "desde": "@Mirala",
+      "fondo": { "k": "pagina", "img": 3, "arriba": [330, 400], "camara": [{ "y": 0.3, "z": 1 }, { "m": "@amarillas", "texto": "Hojas amarillas y blandas", "z": 1.4 }], "resalta": [{ "texto": "Hojas amarillas y blandas", "m": "@amarillas" }] }
+    },
+    {
+      "desde": "@La",
+      "fondo": { "k": "pagina", "img": 3, "arriba": [330, 400], "camara": [{ "texto": "Tierra mojada hace días", "z": 1.4 }], "resalta": [{ "texto": "Tierra mojada hace días", "m": "@mojada" }] }
+    },
+    { "desde": "@Entonces", "fondo": { "k": "color" }, "capas": [{ "k": "golpe", "texto": "*NO* LA\nRIEGUES", "estilo": "lleno", "y": 780, "alto": 460, "tam": 180 }, { "k": "golpe", "texto": "¿POR DÓNDE\n*SALE* EL AGUA?", "estilo": "lleno", "m": "@fijate", "y": 780, "alto": 460, "tam": 150 }] },
+    {
+      "desde": "@maceta-0.15",
+      "fondo": { "k": "pagina", "img": 4, "arriba": [330, 400], "camara": [{ "y": 0.46, "z": 1.1, "yFoco": 780 }, { "m": "@agujero", "x": 0.5, "y": 0.56, "z": 1.7, "yFoco": 800 }, { "m": "@plato", "texto": "Vaciá el plato después de regar.", "z": 1.35, "yFoco": 800 }], "resalta": [{ "texto": "Vaciá el plato después de regar.", "m": "@vacío" }] }
+    },
+    { "desde": "@Todo", "fondo": { "k": "marca" }, "capas": [{ "k": "pagina", "img": 3, "x": 360, "y": 820, "ancho": 520, "rot": -7, "viene": "izq", "m": 0.05 }, { "k": "pagina", "img": 4, "x": 720, "y": 820, "ancho": 520, "rot": 7, "viene": "der", "m": "@está" }, { "k": "pagina", "img": 1, "x": 540, "y": 800, "ancho": 560, "m": "@Macetas" }] }
+  ],
+  "fx": [{ "tipo": "destello", "en": "@Entonces" }, { "tipo": "zoom", "en": "@agujero" }]
+}

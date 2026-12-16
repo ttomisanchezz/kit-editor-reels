@@ -1,0 +1,42 @@
+{
+  "ebook": "ejemplo/ebook.json",
+  "concepto": "Dos formas de hacer lo mismo: regar de memoria o tocar la tierra y anotar.",
+  "duracion": [16, 32],
+  "voz": [
+    "Antes: regabas de *memoria*.",
+    "Un poquito todos los días, por las dudas.",
+    "Y cuando viajabas, nadie sabía qué hacer.",
+    "Después: *tocás* la tierra y sabés.",
+    "Seco, regás. Húmedo, esperás.",
+    "Y lo anotás en la *planilla*, así riega cualquiera.",
+    "La planilla viene en Macetas felices.",
+    "Descargalo e imprimila hoy."
+  ],
+  "escenas": [
+    {
+      "fondo": { "k": "marca" },
+      "capas": [{ "k": "pagina", "img": 6, "y": 880, "ancho": 560, "rot": 4 }, { "k": "gris" }, { "k": "golpe", "texto": "REGABAS DE\n*MEMORIA*", "y": 800, "alto": 300 }, { "k": "cartel", "texto": "ANTES", "tipo": "antes" }]
+    },
+    {
+      "desde": "@Un",
+      "fondo": { "k": "marca" },
+      "capas": [
+        { "k": "lista", "y": 800, "items": [{ "texto": "Lunes: un poquito", "m": 0.05, "mal": true }, { "texto": "Martes: otro poquito", "m": "@todos", "mal": true }, { "texto": "Miércoles: por las dudas", "m": "@dudas", "mal": true }] },
+        { "k": "gris" }, { "k": "cartel", "texto": "ANTES", "tipo": "antes" }
+      ]
+    },
+    { "desde": "@cuando", "fondo": { "k": "marca" }, "capas": [{ "k": "globo", "texto": "¿Y a esta cuánta agua le pongo?", "y": 560, "lado": "izq" }, { "k": "globo", "texto": "Ni idea. Un poquito.", "y": 880, "lado": "der", "m": "@nadie", "color": "acento" }, { "k": "gris" }, { "k": "cartel", "texto": "ANTES", "tipo": "antes" }] },
+    {
+      "desde": "@Después",
+      "fondo": { "k": "pagina", "img": 2, "arriba": [420, 480], "camara": [{ "y": 0.4, "z": 1.05, "yFoco": 860 }, { "m": "@tocás", "texto": "Meté el dedo dos centímetros", "z": 1.35, "yFoco": 860 }, { "m": "@Seco", "texto": "Si sale seco, regá", "z": 1.35, "yFoco": 820 }, { "m": "@Húmedo", "texto": "Si sale húmedo, esperá", "z": 1.35, "yFoco": 860 }], "resalta": [{ "texto": "Meté el dedo dos centímetros", "m": "@tocás" }, { "texto": "Si sale seco, regá", "m": "@Seco" }, { "texto": "Si sale húmedo, esperá", "m": "@Húmedo" }] },
+      "capas": [{ "k": "gris", "vuelve": 0.08 }, { "k": "cartel", "texto": "DESPUÉS", "tipo": "despues", "m": 0.1 }]
+    },
+    {
+      "desde": "@lo",
+      "fondo": { "k": "pagina", "img": 6, "arriba": [420, 480], "camara": [{ "y": 0.4, "z": 1, "yFoco": 840 }, { "m": "@planilla", "texto": "Potus lunes lunes estaba seca", "z": 1.15, "yFoco": 800 }], "resalta": [{ "texto": "Potus lunes lunes estaba seca", "m": "@planilla" }, { "texto": "Así riega cualquiera de la casa", "m": "@cualquiera" }] },
+      "capas": [{ "k": "cartel", "texto": "DESPUÉS", "tipo": "despues" }]
+    },
+    { "desde": "@La#2", "fondo": { "k": "marca" }, "capas": [{ "k": "celular", "paginas": [1, 6], "tiempos": [0, "@viene"], "y": 780, "alto": 1000 }] }
+  ],
+  "fx": [{ "tipo": "destello", "en": "@Después-0.06" }, { "tipo": "zoom", "en": "@planilla" }]
+}
